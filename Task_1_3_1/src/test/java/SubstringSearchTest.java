@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -8,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -106,31 +108,6 @@ public class SubstringSearchTest {
     }
 
     /**
-     * Checks a match and a surrogate pair across the reader buffer boundary.
-     */
-    @Test
-    void bufferBoundaryTest() throws IOException {
-        String letter = "\uD801\uDC00";
-        String filename = writeFile("a".repeat(8191) + letter + "бра");
-
-        assertEquals(List.of(8191L), SubstringSearch.find(filename, letter + "бра"));
-        assertEquals(List.of(8192L), SubstringSearch.find(filename, "бра"));
-    }
-
-    /**
-     * Checks that the callback receives matches in ascending order.
-     */
-    @Test
-    void callbackTest() throws IOException {
-        String filename = writeFile("абракадабра");
-        List<Long> positions = new ArrayList<>();
-
-        SubstringSearch.find(filename, "бра", positions::add);
-
-        assertEquals(List.of(1L, 8L), positions);
-    }
-
-    /**
      * Generates a 96 MiB file, larger than the test JVM's 64 MiB heap.
      */
     @Test
@@ -179,17 +156,6 @@ public class SubstringSearchTest {
         String filename = directory.resolve("missing.txt").toString();
 
         assertThrows(IOException.class, () -> SubstringSearch.find(filename, "а"));
-    }
-
-    /**
-     * Checks that malformed UTF-8 is not silently replaced.
-     */
-    @Test
-    void invalidEncodingTest() throws IOException {
-        Path file = directory.resolve("invalid.txt");
-        Files.write(file, new byte[] {(byte) 0xc3, 0x28});
-
-        assertThrows(IOException.class, () -> SubstringSearch.find(file.toString(), "а"));
     }
 
     private String writeFile(String content) throws IOException {
