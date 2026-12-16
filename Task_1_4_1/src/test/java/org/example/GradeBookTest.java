@@ -106,6 +106,43 @@ public class GradeBookTest {
     }
 
     @Test
+    public void honorsRequiresAllThreeConditionsTest() {
+        GradeBook book = new GradeBook(false, 8);
+        Assessment math = book.addAssessment("Math", 1, EXAM);
+        math.setGrade(EXCELLENT);
+        Assessment physics = book.addAssessment("Physics", 2, EXAM);
+        physics.setGrade(EXCELLENT);
+        Assessment programming = book.addAssessment("Programming", 3, GRADED_CREDIT);
+        programming.setGrade(EXCELLENT);
+        Assessment history = book.addAssessment("History", 4, GRADED_CREDIT);
+        history.setGrade(GOOD);
+        Assessment thesis = book.addAssessment("Thesis", 8, THESIS_DEFENSE);
+        thesis.setGrade(EXCELLENT);
+
+        assertTrue(book.canGraduateWithHonors());
+
+        math.setGrade(GOOD);
+        assertFalse(book.canGraduateWithHonors());
+        math.setGrade(EXCELLENT);
+        assertTrue(book.canGraduateWithHonors());
+
+        math.setGrade(SATISFACTORY);
+        assertFalse(book.canGraduateWithHonors());
+        math.setGrade(EXCELLENT);
+        assertTrue(book.canGraduateWithHonors());
+
+        history.setGrade(SATISFACTORY);
+        assertFalse(book.canGraduateWithHonors());
+        history.setGrade(GOOD);
+        assertTrue(book.canGraduateWithHonors());
+
+        thesis.setGrade(GOOD);
+        assertFalse(book.canGraduateWithHonors());
+        thesis.setGrade(EXCELLENT);
+        assertTrue(book.canGraduateWithHonors());
+    }
+
+    @Test
     public void honorsUsesLatestGradeInEachSubjectTest() {
         GradeBook book = new GradeBook(false, 3);
         Assessment math = book.addAssessment("Math", 3, EXAM);
