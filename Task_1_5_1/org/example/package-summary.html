@@ -68,23 +68,23 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="CodeBlock.html" title="class in org.example">CodeBlock</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Fenced code block with an optional language.</div>
+<div class="block">Represents a fenced code block with an optional language.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Element.html" title="class in org.example">Element</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Base type for immutable Markdown elements.</div>
+<div class="block">Represents a Markdown element that can be serialized as text.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Heading.html" title="class in org.example">Heading</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Markdown heading.</div>
+<div class="block">Represents a Markdown heading.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Image.html" title="class in org.example">Image</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Markdown image.</div>
+<div class="block">Represents a Markdown image.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Link.html" title="class in org.example">Link</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Markdown hyperlink.</div>
+<div class="block">Represents a Markdown hyperlink.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Main.html" title="class in org.example">Main</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
@@ -92,11 +92,11 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="MarkdownList.html" title="class in org.example">MarkdownList</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Ordered or unordered list.</div>
+<div class="block">Represents an ordered or unordered Markdown list.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Quote.html" title="class in org.example">Quote</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Markdown block quote.</div>
+<div class="block">Represents a Markdown block quote.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Table.html" title="class in org.example">Table</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
@@ -112,16 +112,24 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Text.html" title="class in org.example">Text</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">Plain text and its common inline formatting.</div>
+<div class="block">Represents plain text and common inline Markdown formatting.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Text.Bold.html" title="class in org.example">Text.Bold</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Text rendered in bold.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Text.InlineCode.html" title="class in org.example">Text.InlineCode</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Text rendered as inline code.</div>
+</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="Text.Italic.html" title="class in org.example">Text.Italic</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-last even-row-color class-summary class-summary-tab2">
+<div class="block">Text rendered in italics.</div>
+</div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="Text.Strikethrough.html" title="class in org.example">Text.Strikethrough</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">&nbsp;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Text rendered with strikethrough.</div>
+</div>
 </div>
 </div>
 </li>

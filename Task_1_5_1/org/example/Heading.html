@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">Heading</span>
 <span class="extends-implements">extends <a href="Element.html" title="class in org.example">Element</a></span></div>
-<div class="block">Markdown heading.</div>
+<div class="block">Represents a Markdown heading.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -92,7 +92,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,java.lang.String)" class="member-name-link">Heading</a><wbr>(int&nbsp;level,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a heading at the given Markdown level.</div>
+</div>
 </div>
 </section>
 </li>
@@ -109,7 +111,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serialize()" class="member-name-link">serialize</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Serializes this heading with the corresponding number of hash marks.</div>
+</div>
 </div>
 </div>
 </div>
@@ -135,6 +139,15 @@ loadScripts(document, 'script');</script>
 <h3>Heading</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Heading</span><wbr><span class="parameters">(int&nbsp;level,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+<div class="block">Creates a heading at the given Markdown level.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - heading level from 1 to 6</dd>
+<dd><code>text</code> - heading text</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the level is outside 1 through 6</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if text is null</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -149,11 +162,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="serialize()">
 <h3>serialize</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">serialize</span>()</div>
+<div class="block">Serializes this heading with the corresponding number of hash marks.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Element.html#serialize()">serialize</a></code>&nbsp;in class&nbsp;<code><a href="Element.html" title="class in org.example">Element</a></code></dd>
 <dt>Returns:</dt>
-<dd>this element serialized as Markdown</dd>
+<dd>Markdown heading</dd>
 </dl>
 </section>
 </li>

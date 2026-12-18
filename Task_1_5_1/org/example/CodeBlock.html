@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">CodeBlock</span>
 <span class="extends-implements">extends <a href="Element.html" title="class in org.example">Element</a></span></div>
-<div class="block">Fenced code block with an optional language.</div>
+<div class="block">Represents a fenced code block with an optional language.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -91,10 +91,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String)" class="member-name-link">CodeBlock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a code block without a language label.</div>
+</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.lang.String)" class="member-name-link">CodeBlock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;language)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates a code block with a language label.</div>
+</div>
 </div>
 </section>
 </li>
@@ -111,7 +115,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serialize()" class="member-name-link">serialize</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Serializes the code as a fenced Markdown block.</div>
+</div>
 </div>
 </div>
 </div>
@@ -136,6 +142,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(java.lang.String)">
 <h3>CodeBlock</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CodeBlock</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code)</span></div>
+<div class="block">Creates a code block without a language label.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>code</code> - source code</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -143,6 +154,12 @@ loadScripts(document, 'script');</script>
 <h3>CodeBlock</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CodeBlock</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;code,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;language)</span></div>
+<div class="block">Creates a code block with a language label.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>code</code> - source code</dd>
+<dd><code>language</code> - language identifier shown after the opening fence</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -157,11 +174,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="serialize()">
 <h3>serialize</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">serialize</span>()</div>
+<div class="block">Serializes the code as a fenced Markdown block.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Element.html#serialize()">serialize</a></code>&nbsp;in class&nbsp;<code><a href="Element.html" title="class in org.example">Element</a></code></dd>
 <dt>Returns:</dt>
-<dd>this element serialized as Markdown</dd>
+<dd>fenced code block</dd>
 </dl>
 </section>
 </li>

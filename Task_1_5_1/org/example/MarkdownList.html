@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">MarkdownList</span>
 <span class="extends-implements">extends <a href="Element.html" title="class in org.example">Element</a></span></div>
-<div class="block">Ordered or unordered list.</div>
+<div class="block">Represents an ordered or unordered Markdown list.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -92,7 +92,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List,boolean)" class="member-name-link">MarkdownList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;items,
  boolean&nbsp;ordered)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates an ordered or unordered list.</div>
+</div>
 </div>
 </section>
 </li>
@@ -109,7 +111,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serialize()" class="member-name-link">serialize</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Serializes the items as a Markdown list.</div>
+</div>
 </div>
 </div>
 </div>
@@ -135,6 +139,14 @@ loadScripts(document, 'script');</script>
 <h3>MarkdownList</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MarkdownList</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;items,
  boolean&nbsp;ordered)</span></div>
+<div class="block">Creates an ordered or unordered list.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>items</code> - list item text</dd>
+<dd><code>ordered</code> - whether to number the items</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - if the list or any item is null</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -149,11 +161,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="serialize()">
 <h3>serialize</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">serialize</span>()</div>
+<div class="block">Serializes the items as a Markdown list.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="Element.html#serialize()">serialize</a></code>&nbsp;in class&nbsp;<code><a href="Element.html" title="class in org.example">Element</a></code></dd>
 <dt>Returns:</dt>
-<dd>this element serialized as Markdown</dd>
+<dd>Markdown list</dd>
 </dl>
 </section>
 </li>
