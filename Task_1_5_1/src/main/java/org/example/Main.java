@@ -2,7 +2,14 @@ package org.example;
 
 /** Demonstrates the Markdown element hierarchy and table builder. */
 public final class Main {
+    /** Prevents construction of this utility class. */
     private Main() { }
+
+    /**
+     * Builds and prints a sample Markdown table.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         Table table = new Table.Builder()
                 .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)

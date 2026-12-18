@@ -25,13 +25,17 @@ class MarkdownTest {
     void blockAndInlineElementsTest() {
         assertEquals("### Heading", new Heading(3, "Heading").serialize());
         assertEquals("> first\n> second", new Quote("first\nsecond").serialize());
-        assertEquals("[label](https://example.org)", new Link("label", "https://example.org").serialize());
+        assertEquals("[label](https://example.org)",
+                new Link("label", "https://example.org").serialize());
         assertEquals("![alt](image.png)", new Image("alt", "image.png").serialize());
         assertEquals("- [x] done", new TaskItem("done", true).serialize());
         assertEquals("- [ ] todo", new TaskItem("todo", false).serialize());
-        assertEquals("1. first\n2. second", new MarkdownList(List.of("first", "second"), true).serialize());
-        assertEquals("- first\n- second", new MarkdownList(List.of("first", "second"), false).serialize());
-        assertEquals("```java\nint value = 1;\n```", new CodeBlock("int value = 1;", "java").serialize());
+        assertEquals("1. first\n2. second",
+                new MarkdownList(List.of("first", "second"), true).serialize());
+        assertEquals("- first\n- second",
+                new MarkdownList(List.of("first", "second"), false).serialize());
+        assertEquals("```java\nint value = 1;\n```",
+                new CodeBlock("int value = 1;", "java").serialize());
         assertEquals("```\nline\n```", new CodeBlock("line").serialize());
     }
 
@@ -58,7 +62,8 @@ class MarkdownTest {
                 .addRow(2, 2)
                 .build();
 
-        assertEquals("| Index | Random |\n| ----: | :----- |\n|     1 | **8**  |", table.serialize());
+        assertEquals("| Index | Random |\n| ----: | :----- |\n|     1 | **8**  |",
+                table.serialize());
         assertEquals(table, new Table.Builder()
                 .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
                 .withRowLimit(1)
@@ -91,6 +96,7 @@ class MarkdownTest {
                 () -> new Table.Builder().addRow("a", "b").addRow("one cell"));
         assertThrows(IllegalStateException.class, () -> new Table.Builder().build());
         assertThrows(IllegalStateException.class,
-                () -> new Table.Builder().addRow("a").withAlignments(Table.ALIGN_LEFT, Table.ALIGN_RIGHT).build());
+                () -> new Table.Builder().addRow("a")
+                        .withAlignments(Table.ALIGN_LEFT, Table.ALIGN_RIGHT).build());
     }
 }
