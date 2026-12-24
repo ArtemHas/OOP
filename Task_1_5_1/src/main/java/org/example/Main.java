@@ -12,7 +12,8 @@ public final class Main {
      */
     public static void main(String[] args) {
         Table table = new Table.Builder()
-                .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
+
+                .withAlignments(Table.Alignment.RIGHT, Table.Alignment.LEFT)
                 .withRowLimit(8)
                 .addRow("Index", "Random")
                 .addRow(1, new Text.Bold("8"))

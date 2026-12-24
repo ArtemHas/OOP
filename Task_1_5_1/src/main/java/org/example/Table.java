@@ -4,21 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** Markdown table. Use {@link Builder} to configure columns and rows. */
+/**
+ * Represents a Markdown table. Use {@link Builder} to create one.
+ */
 public final class Table extends Element {
-    /** Alignment constant for left-aligned columns. */
-    public static final int ALIGN_LEFT = 0;
-    /** Alignment constant for centered columns. */
-    public static final int ALIGN_CENTER = 1;
-    /** Alignment constant for right-aligned columns. */
-    public static final int ALIGN_RIGHT = 2;
-    private final List<List<String>> rows;
-    private final int[] alignments;
+    /**
+     * Specifies how a column is aligned.
+     */
+    public enum Alignment {
+        /** Aligns cells to the left. */
+        LEFT,
+        /** Centers cells. */
+        CENTER,
+        /** Aligns cells to the right. */
+        RIGHT
+    }
+
+    private record Column(Alignment alignment, List<String> cells) {
+    }
+
+    private final List<Column> columns;
     private final int rowLimit;
 
-    private Table(List<List<String>> rows, int[] alignments, int rowLimit) {
-        this.rows = rows;
-        this.alignments = alignments;
+    private Table(List<Column> columns, int rowLimit) {
+        this.columns = columns;
         this.rowLimit = rowLimit;
     }
 
@@ -29,92 +38,97 @@ public final class Table extends Element {
      */
     @Override
     public String serialize() {
-        if (rows.isEmpty()) {
+        if (columns.isEmpty()) {
             return "";
         }
-        int columns = rows.get(0).size();
-        int[] widths = new int[columns];
-        for (List<String> row : rows) {
-            for (int c = 0; c < columns; c++) {
-                widths[c] = Math.max(widths[c], row.get(c).length());
+        int[] widths = new int[columns.size()];
+        for (int i = 0; i < columns.size(); i++) {
+            widths[i] = 3;
+            for (String cell : columns.get(i).cells()) {
+                widths[i] = Math.max(widths[i], cell.length());
             }
         }
-        for (int c = 0; c < columns; c++) {
-            widths[c] = Math.max(widths[c], 3);
-        }
-        StringBuilder out = new StringBuilder(row(rows.get(0), widths)).append('\n');
+        StringBuilder out = new StringBuilder(row(0, widths)).append('\n');
         List<String> separators = new ArrayList<>();
-        for (int c = 0; c < columns; c++) {
-            int width = widths[c];
-            String dashes = "-".repeat(width);
-            separators.add(alignments[c] == ALIGN_LEFT ? ":" + dashes.substring(1)
-                    : alignments[c] == ALIGN_RIGHT ? dashes.substring(0, width - 1) + ":"
-                    : ":" + "-".repeat(width - 2) + ":");
+        for (int i = 0; i < columns.size(); i++) {
+            int width = widths[i];
+            String separator = switch (columns.get(i).alignment()) {
+                case LEFT -> ":" + "-".repeat(width - 1);
+                case CENTER -> ":" + "-".repeat(width - 2) + ":";
+                case RIGHT -> "-".repeat(width - 1) + ":";
+            };
+            separators.add(separator);
         }
-        out.append(row(separators, widths));
-        int count = Math.min(rowLimit, rows.size() - 1);
+        out.append(formatRow(separators, widths));
+        int count = Math.min(rowLimit, columns.get(0).cells().size() - 1);
         for (int i = 1; i <= count; i++) {
-            out.append('\n').append(row(rows.get(i), widths));
+            out.append('\n').append(row(i, widths));
         }
         return out.toString();
     }
 
-    private String row(List<String> cells, int[] widths) {
+    private String row(int index, int[] widths) {
+        List<String> cells = new ArrayList<>();
+        for (Column column : columns) {
+            cells.add(column.cells().get(index));
+        }
+        return formatRow(cells, widths);
+    }
+
+    private String formatRow(List<String> cells, int[] widths) {
         StringBuilder result = new StringBuilder("|");
         for (int i = 0; i < cells.size(); i++) {
             String value = cells.get(i);
             int padding = widths[i] - value.length();
-            int left = 0;
-            if (alignments[i] == ALIGN_RIGHT) {
-                left = padding;
-            } else if (alignments[i] == ALIGN_CENTER) {
-                left = padding / 2;
-            }
-            int right = padding - left;
+            int left = switch (columns.get(i).alignment()) {
+                case LEFT -> 0;
+                case CENTER -> padding / 2;
+                case RIGHT -> padding;
+            };
             result.append(' ')
                     .append(" ".repeat(left))
                     .append(value)
-                    .append(" ".repeat(right))
+                    .append(" ".repeat(padding - left))
                     .append(" |");
         }
         return result.toString();
     }
 
-    /** Mutable construction helper; {@link #build()} returns an immutable table. */
+    /**
+     * Collects rows and column alignments to construct a table.
+     */
     public static final class Builder {
         private final List<List<String>> rows = new ArrayList<>();
-        private int[] alignments;
+        private Alignment[] alignments;
         private int rowLimit = Integer.MAX_VALUE;
 
-        /** Creates a builder with default left alignment and no row limit. */
+        /**
+         * Creates a builder with default left alignment and no row limit.
+         */
         public Builder() {
         }
 
         /**
-         * Sets the alignment for each column.
+         * Sets the alignment of each column in header order.
          *
-         * @param values alignment constants, one for each table column
+         * @param values one alignment per column
          * @return this builder
-         * @throws NullPointerException if values is null
-         * @throws IllegalArgumentException if an alignment constant is unknown
          */
-        public Builder withAlignments(int... values) {
+        public Builder withAlignments(Alignment... values) {
             Objects.requireNonNull(values, "alignments");
-            for (int value : values) {
-                if (value < ALIGN_LEFT || value > ALIGN_RIGHT) {
-                    throw new IllegalArgumentException("Unknown alignment");
-                }
+            for (Alignment value : values) {
+                Objects.requireNonNull(value, "alignment");
             }
             alignments = values.clone();
             return this;
         }
 
         /**
-         * Sets the maximum number of data rows included in the table.
+         * Sets the maximum number of data rows to serialize.
          *
-         * @param limit maximum number of data rows, excluding the header
+         * @param limit maximum number of rows excluding the header
          * @return this builder
-         * @throws IllegalArgumentException if limit is negative
+         * @throws IllegalArgumentException if the limit is negative
          */
         public Builder withRowLimit(int limit) {
             if (limit < 0) {
@@ -125,13 +139,11 @@ public final class Table extends Element {
         }
 
         /**
-         * Adds a row to the table. The first row is used as the header.
-         * Element values are serialized as Markdown; other values use their string form.
+         * Adds a row. The first row is the header.
          *
          * @param cells values for the row
          * @return this builder
-         * @throws NullPointerException if cells or any cell is null
-         * @throws IllegalArgumentException if the row has a different cell count than the header
+         * @throws IllegalArgumentException if the row has a different number of cells
          */
         public Builder addRow(Object... cells) {
             Objects.requireNonNull(cells, "cells");
@@ -151,21 +163,29 @@ public final class Table extends Element {
         }
 
         /**
-         * Builds an immutable table from the configured header, rows, and options.
+         * Builds a table by assigning each alignment to its column of cells.
          *
          * @return the constructed table
-         * @throws IllegalStateException if no header exists or alignments do not match the columns
+         * @throws IllegalStateException if the header or column alignments are invalid
          */
         public Table build() {
             if (rows.isEmpty()) {
                 throw new IllegalStateException("A table needs a header row");
             }
-            int columns = rows.get(0).size();
-            if (alignments != null && alignments.length != columns) {
+            int count = rows.get(0).size();
+            if (alignments != null && alignments.length != count) {
                 throw new IllegalStateException("Alignment count must match columns");
             }
-            int[] actual = alignments == null ? new int[columns] : alignments.clone();
-            return new Table(List.copyOf(rows), actual, rowLimit);
+            List<Column> columns = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                Alignment alignment = alignments == null ? Alignment.LEFT : alignments[i];
+                List<String> cells = new ArrayList<>();
+                for (List<String> row : rows) {
+                    cells.add(row.get(i));
+                }
+                columns.add(new Column(alignment, List.copyOf(cells)));
+            }
+            return new Table(List.copyOf(columns), rowLimit);
         }
     }
 }

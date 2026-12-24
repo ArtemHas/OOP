@@ -55,7 +55,7 @@ class MarkdownTest {
     @Test
     void tableBuilderTest() {
         Table table = new Table.Builder()
-                .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
+                .withAlignments(Table.Alignment.RIGHT, Table.Alignment.LEFT)
                 .withRowLimit(1)
                 .addRow("Index", "Random")
                 .addRow(1, new Text.Bold("8"))
@@ -65,7 +65,7 @@ class MarkdownTest {
         assertEquals("| Index | Random |\n| ----: | :----- |\n|     1 | **8**  |",
                 table.serialize());
         assertEquals(table, new Table.Builder()
-                .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
+                .withAlignments(Table.Alignment.RIGHT, Table.Alignment.LEFT)
                 .withRowLimit(1)
                 .addRow("Index", "Random")
                 .addRow(1, new Text.Bold("8"))
@@ -77,7 +77,7 @@ class MarkdownTest {
     /** Checks default table alignment and zero-row limits. */
     @Test
     void tableDefaultsAndCenterAlignmentTest() {
-        Table table = new Table.Builder().withAlignments(Table.ALIGN_CENTER)
+        Table table = new Table.Builder().withAlignments(Table.Alignment.CENTER)
                 .addRow("A").addRow("b").build();
         assertEquals("|  A  |\n| :-: |\n|  b  |", table.serialize());
         assertEquals("| header |\n| :----- |",
@@ -91,12 +91,13 @@ class MarkdownTest {
         assertThrows(IllegalArgumentException.class, () -> new Heading(7, "invalid"));
         assertThrows(NullPointerException.class, () -> new Text(null));
         assertThrows(IllegalArgumentException.class, () -> new Table.Builder().withRowLimit(-1));
-        assertThrows(IllegalArgumentException.class, () -> new Table.Builder().withAlignments(9));
+        assertThrows(NullPointerException.class,
+                () -> new Table.Builder().withAlignments((Table.Alignment) null));
         assertThrows(IllegalArgumentException.class,
                 () -> new Table.Builder().addRow("a", "b").addRow("one cell"));
         assertThrows(IllegalStateException.class, () -> new Table.Builder().build());
         assertThrows(IllegalStateException.class,
                 () -> new Table.Builder().addRow("a")
-                        .withAlignments(Table.ALIGN_LEFT, Table.ALIGN_RIGHT).build());
+                        .withAlignments(Table.Alignment.LEFT, Table.Alignment.RIGHT).build());
     }
 }
