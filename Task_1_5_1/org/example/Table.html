@@ -43,13 +43,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li><a href="#nested-class-summary">Nested</a>&nbsp;|&nbsp;</li>
-<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
+<li>Field&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
+<li>Field&nbsp;|&nbsp;</li>
 <li>Constr&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -78,7 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">Table</span>
 <span class="extends-implements">extends <a href="Element.html" title="class in org.example">Element</a></span></div>
-<div class="block">Markdown table. Use <a href="Table.Builder.html" title="class in org.example"><code>Table.Builder</code></a> to configure columns and rows.</div>
+<div class="block">Represents a Markdown table. Use <a href="Table.Builder.html" title="class in org.example"><code>Table.Builder</code></a> to create one.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -91,37 +91,15 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Class</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="Table.Builder.html" class="type-name-link" title="class in org.example">Table.Builder</a></code></div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="Table.Alignment.html" class="type-name-link" title="enum class in org.example">Table.Alignment</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Mutable construction helper; <a href="Table.Builder.html#build()"><code>Table.Builder.build()</code></a> returns an immutable table.</div>
+<div class="block">Specifies how a column is aligned.</div>
 </div>
-</div>
-</section>
-</li>
-<!-- =========== FIELD SUMMARY =========== -->
-<li>
-<section class="field-summary" id="field-summary">
-<h2>Field Summary</h2>
-<div class="caption"><span>Fields</span></div>
-<div class="summary-table three-column-summary">
-<div class="table-header col-first">Modifier and Type</div>
-<div class="table-header col-second">Field</div>
-<div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#ALIGN_CENTER" class="member-name-link">ALIGN_CENTER</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Alignment constant for centered columns.</div>
-</div>
-<div class="col-first odd-row-color"><code>static final int</code></div>
-<div class="col-second odd-row-color"><code><a href="#ALIGN_LEFT" class="member-name-link">ALIGN_LEFT</a></code></div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="Table.Builder.html" class="type-name-link" title="class in org.example">Table.Builder</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Alignment constant for left-aligned columns.</div>
-</div>
-<div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#ALIGN_RIGHT" class="member-name-link">ALIGN_RIGHT</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Alignment constant for right-aligned columns.</div>
+<div class="block">Collects rows and column alignments to construct a table.</div>
 </div>
 </div>
 </section>
@@ -157,59 +135,6 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
-<!-- ============ FIELD DETAIL =========== -->
-<li>
-<section class="field-details" id="field-detail">
-<h2>Field Details</h2>
-<ul class="member-list">
-<li>
-<section class="detail" id="ALIGN_LEFT">
-<h3>ALIGN_LEFT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ALIGN_LEFT</span></div>
-<div class="block">Alignment constant for left-aligned columns.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../constant-values.html#org.example.Table.ALIGN_LEFT">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="ALIGN_CENTER">
-<h3>ALIGN_CENTER</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ALIGN_CENTER</span></div>
-<div class="block">Alignment constant for centered columns.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../constant-values.html#org.example.Table.ALIGN_CENTER">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="ALIGN_RIGHT">
-<h3>ALIGN_RIGHT</h3>
-<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ALIGN_RIGHT</span></div>
-<div class="block">Alignment constant for right-aligned columns.</div>
-<dl class="notes">
-<dt>See Also:</dt>
-<dd>
-<ul class="see-list">
-<li><a href="../../constant-values.html#org.example.Table.ALIGN_RIGHT">Constant Field Values</a></li>
-</ul>
-</dd>
-</dl>
-</section>
-</li>
-</ul>
-</section>
-</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
